@@ -52,3 +52,13 @@ def gauss_solver(matrix,end_matrix):
             matrix_1[j]=matrix_1[j]-(div*matrix_1[i])
             end_matrix_1[j]=end_matrix_1[j]-(div*end_matrix_1[i])
     return end_matrix_1
+
+def solver(x_n,func):
+    for i in range(2,100):
+        delta_Y=np.array([x_n[i+1]- x_n[i] for i in range(len(x_n)-1)]).T
+        delta_F=np.array([func(x_n[i+1])- func(x_n[i]) for i in range(len(x_n)-1)]).T
+        x_n=[x_n[i] for i in range(1,len(x_n))]
+        x_n.append(x_n[-2])
+        x_n[-1]=x_n[-1]-np.matmul(np.matmul(delta_Y,np.linalg.inv(delta_F)),func(x_n[-1]))
+        if abs(np.sum(x_n[-2])-np.sum(x_n[-1]))<1e-14 :
+            return x_n[-1],i
